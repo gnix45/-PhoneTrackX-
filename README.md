@@ -1,61 +1,59 @@
-<div align="center">
-  <img src="https://media.giphy.com/media/j6ZK7Dan4P2fK/giphy.gif" width="150px">
-  <h1>📍 Phone Number Tracker</h1>
-  <p>Track phone numbers with precise location using NumVerify, Google Maps API & IP Geolocation</p>
+# PhoneTrackerX
 
-  <img src="https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge">
-  <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge">
-</div>
+PhoneTrackerX is an advanced Open-Source Intelligence (OSINT) tool designed for analyzing phone numbers. It utilizes offline heuristics and the NumVerify API to gather detailed information about international phone numbers.
 
----
+## Features
 
-## ✨ **Features**
-✅ **Phone Number Lookup** (Carrier, Country, City, Timezone)  
-✅ **Exact GPS Location** (Google Geolocation API)  
-✅ **IP-Based Location Fallback** (IP Geolocation API)  
-✅ **Google Maps Link for Easy Tracking**  
-✅ **Secured API Keys via `.env` file**  
-✅ **Lightweight & Fast (Uses `requests` and `dotenv`)**  
+- **Offline Number Validation**: Validates phone numbers locally using the `phonenumbers` library without making any external API calls.
+- **Carrier & Region Identification**: Extracts the carrier, region/country, and timezones using offline databases.
+- **NumVerify Integration**: Optionally connects to the NumVerify API for live validation and extended carrier data.
+- **Tracking Link Generator**: Explains the social engineering methodologies used to capture IP addresses via tracking links.
+- **Professional CLI Interface**: Utilizes `argparse` and `rich` for a clean, colorful, and user-friendly terminal experience.
 
----
+## Prerequisites
 
-## 🚀 **Installation & Setup**
-### 1️⃣ **Clone the Repository**
+- Python 3.8+
+- Optional: A free API key from [NumVerify](https://numverify.com/)
+
+## Installation
+
+1. Clone the repository:
 ```bash
 git clone https://github.com/yourusername/phone-tracker.git
 cd phone-tracker
 ```
-### **Install Depencies**
-```bash
-pip install -r requirements.txt  
-```
-### **Add API's to .env**
-```bash
-NUMVERIFY_API_KEY=your_key_here  
-IPINFO_API_KEY=your_key_here  
-Google_Map_Api=API
-```
-### **Run the scripts**
-```bash
-python main.py  
-```
-### **📍 Example Output:**
-```bash
-📞 Phone Number Details:  
-✅ Valid: True  
-✅ Country: USA  
-✅ Carrier: AT&T  
-✅ Calling Code: +1  
 
-🌍 Found IP Address: 192.168.1.1  
-📍 Exact Location:  
-✅ City: New York  
-✅ Region: NY  
-✅ GPS: 40.7128, -74.0060  
-🔗 Google Maps: https://www.google.com/maps?q=40.7128,-74.0060  
+2. Install the required dependencies:
+```bash
+pip install -r requirements.txt
 ```
-### **Disclaimer**
-**⚡ Use this tool responsibly! This is for educational purposes only.**
 
-## Credits to **TECH-TRIBE**
+3. Configure your API keys (Optional but recommended for full functionality):
+Create a `.env` file in the root directory and add your NumVerify API key:
+```env
+NUMVERIFY_API_KEY=your_api_key_here
+```
+
+## Usage
+
+PhoneTrackerX operates entirely through the command-line interface.
+
+Basic OSINT check:
+```bash
+python main.py -n +1234567890
+```
+
+Run with the IP tracking link generator enabled:
+```bash
+python main.py -n +1234567890 --track
+```
+
+### Command-Line Arguments
+
+- `-n`, `--number`: The target phone number in international format (e.g., +1234567890). This argument is required.
+- `-t`, `--track`: Display instructions and a payload for IP address tracking via a social engineering link.
+- `-h`, `--help`: Show the help message and exit.
+
+## Disclaimer
+
+This tool is designed strictly for educational and defensive OSINT purposes. Do not use this tool for malicious tracking or harassment. The authors are not responsible for any misuse of this software.
